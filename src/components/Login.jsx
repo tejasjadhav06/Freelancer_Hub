@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom"; 
+import { Link, useNavigate } from "react-router-dom";
 import {
   Eye,
   EyeOff,
@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import { useAuth } from "../contexts/AuthContext";
 
-
 function Login() {
   const { login, isAuthenticated, user } = useAuth();
   const [userRole, setUserRole] = useState("");
@@ -22,8 +21,7 @@ function Login() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-    const navigate = useNavigate(); 
-
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -44,32 +42,9 @@ function Login() {
 
   // If user is already authenticated, show welcome message
   if (isAuthenticated && user) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center">
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-8 max-w-md w-full mx-4">
-          <div className="text-center">
-            <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Users className="w-8 h-8 text-white" />
-            </div>
-            <h2 className="text-2xl font-bold text-gray-800 mb-2">
-              Welcome Back!
-            </h2>
-            <p className="text-gray-600 mb-4">Hello, {user.personName}</p>
-            <p className="text-sm text-gray-500 mb-6">
-              You are successfully logged in as {user.email}
-            </p>
-            <button
-              onClick={() => userRole === "Client" ? (window.location.href = "/client-dashboard") :
-                (window.location.href = "/freelancer-dashboard")
-              }
-              className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-4 rounded-xl font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-200"
-            >
-              Continue to Dashboard
-            </button>
-          </div>
-        </div>
-      </div>
-    );
+    userRole === "Freelancer"
+      ? navigate("/freelancer-dashboard")
+      : navigate("/client-dashboard");
   }
 
   return (

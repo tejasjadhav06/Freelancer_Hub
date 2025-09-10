@@ -36,35 +36,9 @@ const ProjectsSection = ({ freelancerBidData = [] }) => {
   // First ensure we're working with the data array from the response
   const bidData = freelancerBidData.data || freelancerBidData;
 
-  const getPriorityFromStatus = (status) => {
-    switch (status) {
-      case "Pending":
-        return "Medium";
-      case "Accepted":
-        return "High";
-      case "Rejected":
-        return "Low";
-      default:
-        return "Medium";
-    }
-  };
-
   // Helper functions
   const formatDate = (dateString) => {
     return new Date(dateString).toISOString().split("T")[0];
-  };
-
-  const getProgressFromStatus = (status) => {
-    switch (status) {
-      case "Accepted":
-        return 50;
-      case "Completed":
-        return 100;
-      case "Rejected":
-        return 0;
-      default:
-        return 25; // Pending
-    }
   };
 
   const getStatusColor = (status) => {

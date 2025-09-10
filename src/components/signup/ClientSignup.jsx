@@ -1,11 +1,13 @@
 import React, { useState } from "react";
 import { User, Check, Mail, Lock, Phone, MapPin, Globe } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import API from "../../services/api";
 
 const ClientSignup = () => {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [errors, setErrors] = useState({});
+  const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
     firstName: "",
@@ -39,7 +41,16 @@ const ClientSignup = () => {
       newErrors.password = "Password must be at least 8 characters";
     if (formData.password !== formData.confirmPassword)
       newErrors.confirmPassword = "Passwords do not match";
-    if (!formData.phone.trim()) newErrors.phone = "Phone number is required";
+    if (!formData.phone.trim()) {
+      newErrors.phone = "Phone number is required";
+    } else {
+      // Remove all non-digit characters first
+      const digitsOnly = formData.phone.replace(/\D/g, "");
+      if (digitsOnly.length !== 10) {
+        newErrors.phone = "Phone number must be 10 digits";
+      }
+    }
+
     if (!formData.companyName.trim())
       newErrors.companyName = "Company Name is required";
     if (!formData.agreeToTerms)
@@ -94,36 +105,7 @@ const ClientSignup = () => {
   };
 
   if (success) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50 flex items-center justify-center p-4">
-        <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full text-center">
-          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <Check className="w-8 h-8 text-green-600" />
-          </div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">
-            Welcome to Our Platform!
-          </h2>
-          <p className="text-gray-600 mb-6">
-            Your client account has been successfully created. You can now start
-            exploring and hiring talented freelancers.
-          </p>
-          <div className="flex gap-4">
-            <button
-              onClick={() => (window.location.href = "/dashboard")}
-              className="flex-1 bg-green-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-green-700 transition-colors"
-            >
-              Go to Dashboard
-            </button>
-            <button
-              onClick={resetForm}
-              className="flex-1 bg-gray-200 text-gray-700 py-3 px-6 rounded-lg font-semibold hover:bg-gray-300 transition-colors"
-            >
-              Start Over
-            </button>
-          </div>
-        </div>
-      </div>
-    );
+    navigate("/login");
   }
 
   return (
@@ -414,20 +396,7 @@ const ClientSignup = () => {
                       }
                     />
                     <span className="text-sm text-gray-700">
-                      I agree to the{" "}
-                      <a
-                        href="/terms"
-                        className="text-green-600 hover:underline"
-                      >
-                        Terms of Service
-                      </a>{" "}
-                      and{" "}
-                      <a
-                        href="/privacy"
-                        className="text-green-600 hover:underline"
-                      >
-                        Privacy Policy
-                      </a>
+                      I agree to the Terms of Service Privacy Policy
                     </span>
                   </label>
                   {errors.agreeToTerms && (

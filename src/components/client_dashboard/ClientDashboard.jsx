@@ -853,10 +853,6 @@ function ClientDashboard() {
                           <MapPin className="h-4 w-4 mr-1" />
                           {bid.city}, {getCountryName(bid.country)}
                         </span>
-                        <span className="flex items-center">
-                          <CheckCircle className="h-4 w-4 mr-1" />
-                          24 projects completed
-                        </span>
                       </div>
                       <p className="text-gray-700 mb-3 line-clamp-2">
                         {bid.proposal}
@@ -885,7 +881,10 @@ function ClientDashboard() {
                     </div>
                     <div className="space-y-2">
                       <button
-                        onClick={() => {
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          console.log("Assign button clicked"); // Debug log
                           setSelectedBid(bid);
                           setShowAssignModal(true);
                         }}
