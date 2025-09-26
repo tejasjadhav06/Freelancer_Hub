@@ -20,7 +20,7 @@ const Hero = () => {
                 color: "text.primary",
               }}
             >
-              Hire the mobile freelancers for
+              Hire the  freelancers for
               <br />
               any project.
             </Typography>
@@ -33,7 +33,7 @@ const Hero = () => {
                 fontWeight: 400,
               }}
             >
-              Millions of people use freelo.com to turn their ideas into
+              Millions of people use FreelnacerHub to turn their ideas into
               reality.
             </Typography>
             <Box sx={{ display: "flex", flexWrap: "wrap", gap: 2 }}>

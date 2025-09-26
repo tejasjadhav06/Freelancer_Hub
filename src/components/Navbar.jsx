@@ -77,7 +77,6 @@ const Navbar = () => {
 
           <Box sx={{ display: { xs: "none", md: "flex" }, gap: 2, ml: 2 }}>
             <Button variant="outlined" color="primary">
-              Become a Seller
             </Button>
             <Button
               variant="contained"
